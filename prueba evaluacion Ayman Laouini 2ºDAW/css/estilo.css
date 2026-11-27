@@ -1,0 +1,236 @@
+/* ---------- Variables: paleta (DIW tema 03) ---------- */
+/* guardo los colores y fuentes en variables dentro de :root
+   para usarlos con var() y cambiarlos todos desde un solo sitio */
+:root {
+  --color-principal: #1f4e45;
+  --color-principal-oscuro: #163a33;
+  --color-acento: #e0b84f;
+  --color-fondo: #eef1f0;
+  --color-texto: #1d2624;
+  --color-tarjeta: #ffffff;
+  --color-tarjeta-alt: #f5f8f7;
+  --color-disponible: #2e8b57;
+  --color-prestado: #a63446;
+  --fuente-titulos: Georgia, "Times New Roman", serif;
+  --fuente-texto: "Trebuchet MS", Verdana, sans-serif;
+}
+
+/* ---------- Base (temas 04 y 06) ---------- */
+/* con box-sizing: border-box el padding y el borde cuentan dentro
+   del ancho, asi las medidas no se desbordan */
+* {
+  box-sizing: border-box;
+}
+
+/* al pulsar un enlace del indice la pagina baja a la seccion, con esto
+   deja un margen arriba para que la cabecera sticky no tape el titulo */
+html {
+  scroll-padding-top: 9rem;
+}
+
+/* quito el margen por defecto del body y pongo la fuente, el color
+   de texto y el fondo usando las variables */
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+/* ---------- Cabecera sticky con el índice (temas 07 y 08) ---------- */
+/* sticky deja la cabecera fija arriba al hacer scroll
+   y el z-index hace que quede por encima de las tarjetas */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0.75rem 2rem 1rem 2rem;
+  background-color: var(--color-principal);
+  border-bottom: 4px solid var(--color-acento);
+  color: #ffffff;
+}
+
+/* titulo de la biblioteca con la fuente de titulos */
+header h1 {
+  margin: 0 0 0.5rem 0;
+  font-family: var(--fuente-titulos);
+  font-size: 2rem;
+  letter-spacing: 0.05rem;
+}
+
+/* el nav es un flex con wrap para que los enlaces del indice
+   se pongan en fila y bajen de linea cuando no caben */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
+/* ---------- Enlaces del índice (tema 06) ---------- */
+/* cada enlace parece un boton redondeado (border-radius) y sin subrayado */
+.enlace-indice {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  color: #ffffff;
+  text-decoration: none;
+  background-color: var(--color-principal-oscuro);
+  border-radius: 1rem;
+}
+
+/* al pasar el raton o al enfocarlo con el teclado cambia al color acento;
+   el outline ayuda a ver cual esta seleccionado */
+.enlace-indice:hover,
+.enlace-indice:focus {
+  color: var(--color-principal-oscuro);
+  background-color: var(--color-acento);
+  outline: 2px solid #ffffff;
+}
+
+/* ---------- Contenido principal (tema 04) ---------- */
+/* el main ocupa el 92% pero con un maximo de 75rem, y con margin auto
+   a los lados queda centrado */
+main {
+  width: 92%;
+  max-width: 75rem;
+  margin: 2rem auto;
+}
+
+/* ---------- Secciones: tarjetas con flex-wrap (tema 08) ---------- */
+/* cada seccion es un flex con wrap, asi las tarjetas se colocan
+   en fila y pasan a la siguiente linea cuando no caben */
+main section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+/* el titulo de la seccion ocupa todo el ancho (100%) para que
+   las tarjetas salgan debajo, con una linea de color acento */
+main section h2 {
+  width: 100%;
+  margin: 0;
+  padding-bottom: 0.5rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.75rem;
+  color: var(--color-principal);
+  border-bottom: 2px solid var(--color-acento);
+}
+
+/* este estilo es para el mensaje "No hay libros en esta seccion" */
+main section p {
+  width: 100%;
+  margin: 0;
+  font-style: italic;
+}
+
+/* ---------- Tarjeta (temas 04, 05 y 07) ---------- */
+.tarjeta {
+  position: relative; /* la etiqueta "Prestado" se coloca respecto a la tarjeta */
+  width: 31%; /* 3 tarjetas por fila contando los huecos del gap */
+  padding: 1.25rem 1rem 1rem 1rem;
+  background-color: var(--color-tarjeta);
+  border: 3px solid var(--color-principal);
+  border-radius: 0.5rem;
+}
+
+/* con nth-child(even) las tarjetas pares tienen un fondo
+   algo distinto para que se diferencien unas de otras */
+.tarjeta:nth-child(even) {
+  background-color: var(--color-tarjeta-alt);
+}
+
+/* al pasar el raton por encima la tarjeta cambia de fondo */
+.tarjeta:hover {
+  background-color: #fffbee;
+}
+
+/* el borde cambia de color según el estado (tema 05) */
+/* verde si esta disponible y rojo si esta prestado,
+   la clase la pone el JS al crear la tarjeta */
+.tarjeta.disponible {
+  border-color: var(--color-disponible);
+}
+
+.tarjeta.prestado {
+  border-color: var(--color-prestado);
+}
+
+/* ---------- Textos de la tarjeta: jerarquía de tamaños (tema 06) ---------- */
+/* el titulo es lo mas grande, despues el autor y por ultimo los datos */
+.tarjeta-titulo {
+  margin: 0 0 0.25rem 0;
+  padding-right: 4.5rem; /* deja sitio a la etiqueta de la esquina */
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.tarjeta-autor {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  color: var(--color-principal);
+}
+
+.tarjeta-dato {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* ---------- Etiqueta "Prestado" en la esquina (tema 07) ---------- */
+/* position absolute la saca del flujo y con top y right la pego
+   a la esquina de la tarjeta (que tiene position relative) */
+.etiqueta {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: var(--color-prestado);
+  border-radius: 1rem;
+}
+
+/* ---------- Panel de estadísticas (tema 05) ---------- */
+/* caja con borde redondeado donde el JS pinta las estadisticas */
+.panel {
+  margin-bottom: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-tarjeta);
+  border: 3px solid var(--color-principal);
+  border-radius: 1rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.5rem 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  color: var(--color-principal);
+}
+
+/* quito el margen de la lista y dejo un padding a la izquierda para las vinetas */
+.panel ul {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.panel li {
+  font-size: 0.9375rem;
+}
+
+/* ---------- Pie ---------- */
+/* el pie tiene el mismo color que la cabecera y el texto centrado */
+footer {
+  padding: 1rem 2rem;
+  font-size: 0.875rem;
+  text-align: center;
+  color: #ffffff;
+  background-color: var(--color-principal);
+}
+
+/* quito el margen de los parrafos para que queden juntos */
+footer p {
+  margin: 0;
+}
