@@ -1,0 +1,22 @@
+[
+  { "nombre": "Abrigo mujer 2", "precio": 39.99, "imagen": "static/img/products/eugoods_57_489429_3x4.avif" },
+  { "nombre": "Vestido fiesta", "precio": 49.95},
+  { "nombre": "Abrigo mujer 2", "precio": 39.99, "imagen": "static/img/products/eugoods_57_489429_3x4.avif" },
+  { "nombre": "Vestido fiesta", "precio": 49.95},
+  { "nombre": "Abrigo mujer 2", "precio": 39.99, "imagen": "static/img/products/eugoods_57_489429_3x4.avif" },
+  { "nombre": "Vestido fiesta", "precio": 49.95},
+  { "nombre": "Abrigo mujer 2", "precio": 39.99, "imagen": "static/img/products/eugoods_57_489429_3x4.avif" },
+  { "nombre": "Vestido fiesta", "precio": 49.95},
+  { "nombre": "Abrigo mujer 2", "precio": 39.99, "imagen": "static/img/products/eugoods_57_489429_3x4.avif" },
+  { "nombre": "Vestido fiesta", "precio": 49.95},
+  { "nombre": "Abrigo mujer 2", "precio": 39.99, "imagen": "static/img/products/eugoods_57_489429_3x4.avif" },
+  { "nombre": "Vestido fiesta", "precio": 49.95},
+  { "nombre": "Abrigo mujer 2", "precio": 39.99, "imagen": "static/img/products/eugoods_57_489429_3x4.avif" },
+  { "nombre": "Vestido fiesta", "precio": 49.95},
+  { "nombre": "Abrigo mujer 2", "precio": 39.99, "imagen": "static/img/products/eugoods_57_489429_3x4.avif" },
+  { "nombre": "Vestido fiesta", "precio": 49.95},
+  { "nombre": "Abrigo mujer 2", "precio": 39.99, "imagen": "static/img/products/eugoods_57_489429_3x4.avif" },
+  { "nombre": "Vestido fiesta", "precio": 49.95},
+  { "nombre": "Abrigo mujer 2", "precio": 39.99, "imagen": "static/img/products/eugoods_57_489429_3x4.avif" },
+  { "nombre": "Vestido fiesta", "precio": 49.95}
+]

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda fiesta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+<body>
+    <nav class="navbar navbar-expand-md bg-dark" data-bs-theme="dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Breska</a>
+            <!-- Botón hamburguesa: solo aparece cuando el menú se pliega -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menu" aria-controls="menu"
+                    aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- Esta es la parte del menú que se pliega -->
+            <div class="collapse navbar-collapse" id="menu">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link active" aria-current="page" href="#">Inicio</a>
+                    <a class="nav-link" href="#">Catálogo</a>
+                    <a class="nav-link" href="#">Ofertas</a>
+                    <a class="nav-link disabled" aria-disabled="true">Próximamente</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+       <!-- abro el modal con clases de Bootstrap -->
+     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_productos">
+        Añadir productos
+    </button>
+   </div>
+     <!-- abro el modal con el id de los prodcutos -->
+<div class="modal fade" id="modal_productos" tabindex="-1" aria-labelledby="titulo_modal" aria-hidden="true">
+    <div class="modal-dialog modal-lg"> <!-- la caja tamaño grande -->
+    <div class="modal-content">   <!-- el fondo y los bordes -->
+    <div class="modal-header">    <!-- la parte superior -->
+         <h5 class="modal-title" id="titulo_modal">Añadir productos</h5> <!-- el titulo -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button> <!-- cierre -->
+         </div>
+       
+
+        <div class="d-flex flex-column flex-md-row gap-4">
+            <form id="formulario_productos" class="flex-fill">
+            <h5>Añadir a mano</h5>
+            <div class="mb-3">
+                <label for="input_nombre" class="form-label">Nombre</label>
+                <input id="input_nombre" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="input_precio" class="form-label">Precio</label>
+                <div class="input-group">
+                <input id="input_precio" type="number" class="form-control" min="0.01" step="0.01" required>
+                <span class="input-group-text">€</span>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="input_imagen" class="form-label">Ruta de la imagen</label>
+                <input id="input_imagen" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary">Añadir producto</button>
+            </form>
+
+            <div class="vr d-none d-md-block"></div>
+            <hr class="d-md-none">
+
+            <form id="form_importar" class="flex-fill">
+            <h5>Importar desde JSON</h5>
+
+            <div class="mb-3">
+                <label for="input_importar" class="form-label">Fichero de productos</label>
+                <input id="input_importar" type="file" accept=".json,application/json" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-outline-primary">Importar productos</button>
+            </form>
+
+        </div>
+    </div>
+    <div id="lista_productos" class="container my-4">
+        <div id="row_productos" class="row g-5">
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card" name="abrigo1">
+                    <img src="/static/img/products/eugoods_57_489429_3x4.avif" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Abrigo mujer 1</h5>
+                        <p class="card-text">39.99€</p>
+                        <a href="#" class="btn btn-primary">Comprar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script defer src="script.js"></script>
+</body>
+</html>
